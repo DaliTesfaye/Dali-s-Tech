@@ -2,6 +2,8 @@ import type { Metadata } from "next"
 import { Inter } from "next/font/google"
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
+import SnowEffect from "@/components/sections/SnowEffect"
+
 
 const inter = Inter({
   subsets: ["latin"],
@@ -26,6 +28,7 @@ export default function RootLayout({
       className={`${inter.variable} antialiased scroll-smooth`}
     >
       <body className="min-h-screen bg-background text-foreground">
+        <SnowEffect />
         <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>
