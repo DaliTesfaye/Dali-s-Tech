@@ -1,10 +1,10 @@
-"use client"
+"use client";
 
-import { ArrowRight } from "lucide-react"
-import { motion } from "framer-motion"
-import type { Variants } from "framer-motion"
+import { ArrowRight } from "lucide-react";
+import { motion } from "framer-motion";
+import type { Variants } from "framer-motion";
 
-import { Button } from "@/components/ui/button"
+import { Button } from "@/components/ui/button";
 
 const containerVariants: Variants = {
   hidden: { opacity: 0, y: 15 },
@@ -17,7 +17,7 @@ const containerVariants: Variants = {
       staggerChildren: 0.08,
     },
   },
-}
+};
 
 const itemVariants: Variants = {
   hidden: { opacity: 0, y: 10 },
@@ -26,12 +26,12 @@ const itemVariants: Variants = {
     y: 0,
     transition: { duration: 0.25, ease: "easeInOut" },
   },
-}
+};
 
 export function HeroSection() {
   return (
-    <section 
-      id="home" 
+    <section
+      id="home"
       className="relative isolate overflow-hidden bg-transparent text-foreground border-b-4 border-foreground selection:bg-[#FFDE4D] selection:text-black"
     >
       <div className="relative mx-auto flex min-h-[calc(100svh-4rem)] w-full max-w-4xl flex-col items-center justify-center px-4 py-20 sm:px-6 sm:py-28 lg:px-8">
@@ -47,7 +47,7 @@ export function HeroSection() {
             className="mb-6 flex justify-center"
           >
             <span className="border-2 border-foreground bg-[#4D96FF] px-4 py-1.5 text-xs font-mono font-bold tracking-wider text-black uppercase shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] dark:shadow-[3px_3px_0px_0px_rgba(255,255,255,0.15)]">
-              Full-Stack Developer
+              Full-Stack & Mobile Developer
             </span>
           </motion.div>
 
@@ -66,7 +66,7 @@ export function HeroSection() {
             variants={itemVariants}
             className="mt-10 font-mono text-xl font-bold sm:text-2xl lg:text-3xl max-w-2xl mx-auto"
           >
-            Turning ideas into modern and scalable web applications.
+            Building Web & Mobile Applications From Idea to Reality.
           </motion.h2>
 
           {/* Paragraph Box */}
@@ -74,8 +74,9 @@ export function HeroSection() {
             variants={itemVariants}
             className="mx-auto mt-6 max-w-xl font-mono text-sm leading-relaxed border-2 border-dashed border-foreground/30 bg-black/40 backdrop-blur-xs p-4"
           >
-            I build polished, responsive, and performant digital experiences
-            with clean architecture, maintainable code, and user-first design.
+            I develop modern web and mobile applications, combining intuitive
+            user interfaces, reliable backend systems and practical solutions to
+            bring ideas to life.
           </motion.p>
 
           {/* Tactile Buttons */}
@@ -112,5 +113,5 @@ export function HeroSection() {
         </motion.div>
       </div>
     </section>
-  )
+  );
 }

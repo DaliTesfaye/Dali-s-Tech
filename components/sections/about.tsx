@@ -1,165 +1,214 @@
-"use client"
 
-import { motion, Variants } from "framer-motion"
-import { Check, Star, Wrench, Heart } from "lucide-react"
+"use client";
 
-// Moved outside the component and explicitly typed to resolve TS compilation errors
+import { motion, Variants } from "framer-motion";
+import {
+  Check,
+  Star,
+  Wrench,
+  Heart,
+  Code2,
+  Smartphone,
+  Database,
+  Lightbulb,
+  ArrowUpRight,
+} from "lucide-react";
+
 const cardVariants: Variants = {
   hidden: { opacity: 0, y: 20 },
-  visible: { 
-    opacity: 1, 
-    y: 0, 
-    transition: { duration: 0.3, ease: "linear" } 
-  }
-}
+  visible: { opacity: 1, y: 0 },
+};
 
-export function AboutSection() {
+const capabilities = [
+  {
+    icon: Code2,
+    title: "Frontend Development",
+    description: "Building responsive interfaces with React, Next.js and TypeScript.",
+  },
+  {
+    icon: Database,
+    title: "Backend Development",
+    description: "Developing APIs, database systems and server-side functionality.",
+  },
+  {
+    icon: Smartphone,
+    title: "Mobile Development",
+    description: "Creating practical and intuitive mobile app experiences.",
+  },
+  {
+    icon: Lightbulb,
+    title: "Problem Solving",
+    description: "Turning ideas into clean, functional and maintainable solutions.",
+  },
+];
+
+export default function AboutSection() {
   return (
-    <section id="about" className="relative bg-[#F4F4F0] dark:bg-[#121214] text-foreground py-24 border-b-4 border-foreground font-mono select-none overflow-hidden">
-      {/* Background accent lines to give a terminal blueprint vibe */}
-      <div className="absolute inset-0 -z-10 bg-[linear-gradient(to_right,rgba(0,0,0,0.03)_2px,transparent_2px)] dark:bg-[linear-gradient(to_right,rgba(255,255,255,0.02)_2px,transparent_2px)] bg-[size:40px_100%]" />
+    <section
+      id="about"
+      className="relative overflow-hidden border-b-4 border-black bg-[#F4F4F0] px-5 py-12 font-mono text-black dark:bg-[#121214] dark:text-white sm:px-8 md:py-14"
+    >
+      <div className="mx-auto max-w-6xl">
+        {/* Heading */}
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+          variants={cardVariants}
+          transition={{ duration: 0.4 }}
+          className="mb-7 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between"
+        >
+          <div>
+            <p className="mb-2 text-xs font-bold uppercase tracking-widest text-[#FF6B6B]">
+              // GET TO KNOW ME
+            </p>
 
-      <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-        
-        {/* ASYMMETRICAL 3-COLUMN GRID */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-          
-          {/* COLUMN 1: THE FLOATING PROFILE STACK (4 Cols Wide) */}
-          <motion.div 
-            className="lg:col-span-5 relative group"
+            <h2 className="text-3xl font-black uppercase tracking-tight sm:text-4xl">
+              About <span className="text-[#FF6B6B]">Me.</span>
+            </h2>
+          </div>
+
+          <p className="max-w-sm text-xs leading-relaxed text-gray-500 dark:text-gray-400 sm:text-right">
+            The person behind the code, the ideas and the digital experiences.
+          </p>
+        </motion.div>
+
+        <div className="grid gap-6 lg:grid-cols-[0.85fr_1.5fr]">
+          {/* Profile card */}
+          <motion.div
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
             variants={cardVariants}
+            transition={{ duration: 0.4 }}
+            className="relative border-4 border-black bg-[#FF6B6B] p-5 shadow-[6px_6px_0px_#1b0079] dark:border-white"
           >
-            {/* The Background Decorative Stack Effect */}
-            <div className="absolute inset-0 border-4 border-foreground bg-[#FF6B6B] translate-x-3 translate-y-3" />
-            
-            {/* Main Interactive Card */}
-            <div className="relative border-4 border-foreground bg-background p-6 flex flex-col items-center text-center h-full group-hover:translate-x-1 group-hover:translate-y-1 transition-transform duration-75">
-              
-              {/* Sticker Label Badge */}
-              <div className="absolute -top-4 -right-2 border-2 border-foreground bg-[#A855F7] text-white px-2 py-0.5 text-[10px] font-black uppercase tracking-wider rotate-6 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
-                LVL 2026
+            <div className="flex items-center gap-4">
+              <div className="flex h-16 w-16 shrink-0 items-center justify-center border-4 border-black bg-[#FFDE4D] text-4xl">
+                👨‍💻
               </div>
 
-              {/* Character Avatar Box */}
-              <div className="w-28 h-28 border-4 border-foreground bg-[#FFDE4D] shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] dark:shadow-[4px_4px_0px_0px_rgba(255,255,255,0.1)] flex items-center justify-center text-5xl mb-4 relative overflow-hidden">
-                <div className="absolute inset-0 bg-[radial-gradient(#000_1px,transparent_1px)] [background-size:8px_8px] opacity-20" />
-                <span className="relative z-10">👨‍💻</span>
+              <div>
+                <h3 className="text-xl font-black uppercase text-black">
+                  DALI.
+                </h3>
+
+                <p className="mt-1 text-[10px] font-bold uppercase tracking-wider text-black">
+                  Full-Stack & Mobile Developer
+                </p>
+              </div>
+            </div>
+
+            <div className="my-5 h-1 bg-black/20" />
+
+            <div className="space-y-3 text-xs font-bold text-black">
+              <div className="flex justify-between gap-2">
+                <span>FOCUS</span>
+                <span>WEB & MOBILE</span>
               </div>
 
-              <h3 className="text-2xl font-black uppercase tracking-tight text-foreground">DALI</h3>
-              <p className="text-xs font-bold text-muted-foreground uppercase tracking-widest mt-0.5 mb-6">Full-Stack Engineer</p>
-              
-              {/* Interactive Stat Sliders */}
-              <div className="w-full space-y-4 text-left border-t-4 border-dashed border-foreground/30 pt-6">
-                <div>
-                  <div className="flex justify-between text-xs font-black uppercase mb-1">
-                    <span>Frontend Architecture</span>
-                    <span>90%</span>
-                  </div>
-                  <div className="border-2 border-foreground h-4 bg-muted p-0.5">
-                    <div className="bg-[#4D96FF] h-full border-r-2 border-foreground w-[90%]" />
-                  </div>
-                </div>
-
-                <div>
-                  <div className="flex justify-between text-xs font-black uppercase mb-1">
-                    <span>Backend & Databases</span>
-                    <span>80%</span>
-                  </div>
-                  <div className="border-2 border-foreground h-4 bg-muted p-0.5">
-                    <div className="bg-[#FF6B6B] h-full border-r-2 border-foreground w-[80%]" />
-                  </div>
-                </div>
-
-                <div>
-                  <div className="flex justify-between text-xs font-black uppercase mb-1">
-                    <span>Clean Code / Patterns</span>
-                    <span>85%</span>
-                  </div>
-                  <div className="border-2 border-foreground h-4 bg-muted p-0.5">
-                    <div className="bg-[#FFDE4D] h-full border-r-2 border-foreground w-[85%]" />
-                  </div>
-                </div>
+              <div className="flex justify-between gap-2">
+                <span>APPROACH</span>
+                <span>CLEAN & PRACTICAL</span>
               </div>
 
+              <div className="flex justify-between gap-2">
+                <span>MINDSET</span>
+                <span>ALWAYS LEARNING</span>
+              </div>
+            </div>
+
+            <div className="mt-5 inline-flex items-center gap-2 border-2 border-black bg-[#FFDE4D] px-3 py-2 text-[10px] font-black uppercase text-black shadow-[3px_3px_0px_#000]">
+              <span className="h-2 w-2 animate-pulse rounded-full bg-green-600" />
+              Available for projects
             </div>
           </motion.div>
 
-          {/* COLUMN 2: THE MAIN CONTENT BLOCK (7 Cols Wide) */}
-          <div className="lg:col-span-7 flex flex-col gap-6 justify-between">
-            
-            {/* Top Container: Bold Manifesto Statement */}
-            <motion.div 
-              className="border-4 border-foreground bg-[#4D96FF] text-black p-6 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] dark:shadow-[6px_6px_0px_0px_rgba(255,255,255,0.2)]"
+          {/* Right content */}
+          <div className="flex flex-col gap-4">
+            {/* Introduction */}
+            <motion.div
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true }}
               variants={cardVariants}
+              transition={{ duration: 0.4, delay: 0.1 }}
+              className="border-4 border-black bg-[#6C8CFF] p-5 text-black shadow-[5px_5px_0px_#1b0079] dark:border-white"
             >
-              <div className="flex items-start gap-3">
-                <Star className="size-6 fill-black shrink-0 mt-0.5" />
-                <div>
-                  <h4 className="text-lg font-black uppercase tracking-wide mb-2">The Mission Objective</h4>
-                  <p className="text-sm font-bold leading-relaxed opacity-90">
-                    I build fast, resilient web systems using tools like React, Next.js, and Supabase. I design platforms where logic meets strict, punchy UI. No filler text, no over-engineering. Just highly performant tech architecture.
-                  </p>
-                </div>
+              <div className="mb-3 flex items-center gap-2">
+                <Star size={17} fill="black" />
+                <h3 className="text-sm font-black uppercase">
+                  My Mission
+                </h3>
               </div>
+
+              <p className="text-xs leading-6 sm:text-sm">
+                I'm a Full-Stack & Mobile Developer who enjoys building
+                digital products from idea to reality. From designing
+                interfaces to developing backend systems and mobile
+                applications, I focus on creating solutions that are
+                functional, intuitive and built to solve real problems.
+              </p>
             </motion.div>
 
-            {/* Bottom Row split into two grid panels */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 items-stretch h-full">
-              
-              {/* Panel A: Core Traits */}
-              <motion.div 
-                className="border-4 border-foreground bg-background p-5 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] dark:shadow-[4px_4px_0px_0px_rgba(255,255,255,0.15)] flex flex-col justify-between"
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true }}
-                variants={cardVariants}
-              >
-                <div className="flex items-center gap-2 mb-4 border-b-2 border-foreground pb-2">
-                  <Wrench className="size-4 text-[#FF6B6B]" />
-                  <span className="text-xs font-black uppercase tracking-wider">Operational Spec</span>
-                </div>
-                <ul className="space-y-2 text-xs font-bold text-muted-foreground">
-                  <li className="flex items-center gap-2 text-foreground"><Check className="size-3.5 stroke-[3px] text-green-500" /> Next.js & Server Logic</li>
-                  <li className="flex items-center gap-2 text-foreground"><Check className="size-3.5 stroke-[3px] text-green-500" /> State Management</li>
-                  <li className="flex items-center gap-2 text-foreground"><Check className="size-3.5 stroke-[3px] text-green-500" /> Database Design</li>
-                  <li className="flex items-center gap-2 text-foreground"><Check className="size-3.5 stroke-[3px] text-green-500" /> API Implementation</li>
-                </ul>
-              </motion.div>
+            {/* Capabilities */}
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              {capabilities.map((item, index) => {
+                const Icon = item.icon;
 
-              {/* Panel B: Status Card */}
-              <motion.div 
-                className="border-4 border-foreground bg-[#FFDE4D] text-black p-5 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] flex flex-col justify-between"
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true }}
-                variants={cardVariants}
-              >
-                <div className="flex items-center gap-2 mb-2">
-                  <Heart className="size-4 fill-black" />
-                  <span className="text-xs font-black uppercase tracking-wider">Status Update</span>
-                </div>
-                <p className="text-xs font-bold leading-relaxed mb-4">
-                  Currently building interactive web tools and writing out production software reports.
-                </p>
-                <div className="bg-black text-white text-center py-1.5 text-[10px] font-black uppercase tracking-widest border-2 border-black">
-                  Available for Projects
-                </div>
-              </motion.div>
+                return (
+                  <motion.div
+                    key={item.title}
+                    initial="hidden"
+                    whileInView="visible"
+                    viewport={{ once: true }}
+                    variants={cardVariants}
+                    transition={{ duration: 0.35, delay: index * 0.08 }}
+                    className="border-2 border-black bg-white p-4 shadow-[4px_4px_0px_#1b0079] transition-transform hover:-translate-y-1 dark:border-white dark:bg-[#202024]"
+                  >
+                    <div className="mb-2 flex items-center gap-2">
+                      <Icon size={17} className="text-[#FF6B6B]" />
+                      <h4 className="text-xs font-black uppercase text-black dark:text-white">
+                        {item.title}
+                      </h4>
+                    </div>
 
+                    <p className="text-[11px] leading-relaxed text-gray-600 dark:text-gray-400">
+                      {item.description}
+                    </p>
+                  </motion.div>
+                );
+              })}
             </div>
-
           </div>
-
         </div>
 
+        {/* Bottom note */}
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+          variants={cardVariants}
+          transition={{ duration: 0.4, delay: 0.2 }}
+          className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t-2 border-black/10 pt-4 dark:border-white/10"
+        >
+          <p className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">
+            <Heart size={13} className="text-[#FF6B6B]" />
+            Always learning. Always building.
+          </p>
+
+          <a
+            href="#projects"
+            className="group flex items-center gap-2 text-[10px] font-black uppercase text-[#FF6B6B] transition-colors hover:text-[#E80BFF]"
+          >
+            Explore my projects
+            <ArrowUpRight
+              size={14}
+              className="transition-transform group-hover:-translate-y-1 group-hover:translate-x-1"
+            />
+          </a>
+        </motion.div>
       </div>
     </section>
-  )
+  );
 }
