@@ -1,9 +1,9 @@
+
 export interface Project {
   id: string;
   title: string;
   description: string;
   image: string;
-  level: "Beginner" | "Intermediate" | "Hard";
   category: "Web Apps" | "Mobile" | "SaaS" | "AI Agents" | "Games";
   skills: string[];
   liveDemo: string;
@@ -13,11 +13,10 @@ export interface Project {
 export const projects: Project[] = [
   {
     id: "project-1",
-    title: "XO Store - Clothing Store (Full Stack)",
+    title: "XO Store",
     description:
-      "A full-stack clothing e-commerce store with product browsing, cart management, and a modern shopping experience across client and server.",
+      "A full-stack clothing e-commerce platform where customers can browse products, explore variants and manage their shopping carts. Built with a dedicated backend and database to support the complete shopping experience.",
     image: "https://i.ibb.co/LDd6yNdp/1.png",
-    level: "Intermediate",
     category: "Web Apps",
     skills: ["Next.js", "TypeScript", "Node.js", "Express", "MongoDB"],
     liveDemo: "https://xostore.netlify.app/",
@@ -25,12 +24,11 @@ export const projects: Project[] = [
   },
   {
     id: "project-2",
-    title: "Guerilla Com - Communication Agency",
+    title: "Guerrilla Com",
     description:
-      "A modern agency website focused on digital communication services, clean branding, and a smooth user experience.",
+      "A modern website for a communication agency, designed to present its services and strengthen its online presence through a clear visual identity, responsive layouts and a smooth browsing experience.",
     image:
       "https://plain-weur-prod-public.komododecks.com/202608/12/xzu7di5Vdn3IebGAjhOX/image.png",
-    level: "Hard",
     category: "Web Apps",
     skills: ["Next.js", "TypeScript", "Node.js", "Express", "MongoDB"],
     liveDemo: "https://guerrilla-com-frontend.vercel.app/",
@@ -38,15 +36,14 @@ export const projects: Project[] = [
   },
   {
     id: "project-3",
-    title: "Spin Wheel Game for El Mazaraa Company",
+    title: "El Mazaraa - Spin Wheel",
     description:
-      "An interactive spin wheel web game built for El Mazaraa Company with offline-ready behavior and local data persistence.",
+      "An offline-ready prize wheel application developed for El Mazaraa Company and used at a real event. It features local data persistence, prize management, spin history and a voucher workflow designed for on-site use.",
     image:
       "https://plain-weur-prod-public.komododecks.com/202608/12/S1Cqlc9DFQClIylvqcOd/image.png",
-    level: "Intermediate",
     category: "Games",
     skills: ["React.js", "PWA", "IndexedDB"],
     liveDemo: "https://mazraa-roue.netlify.app/",
     github: "https://github.com/DaliTesfaye/Spin-Wheel",
-  }
+  },
 ];
